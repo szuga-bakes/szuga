@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What's in your box · Christmas · Szuga</title>
+<link rel="icon" type="image/png" href="/uploads/favicon.png">
+<link rel="apple-touch-icon" href="/uploads/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Karla:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0f2c3f;--pink:#f78fd3;--yellow:#f9db53;--cream:#fff7ea;--ink:#3d5766;--muted:#5c6b76}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--cream);font-family:Karla,system-ui,sans-serif;color:var(--ink)}
+  img{display:block;max-width:100%}
+  a{color:var(--navy)}
+
+  .app{height:100%;height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:0 auto;background:var(--cream)}
+  @media (min-width:560px){body{background:#efe6d6}.app{border-left:3px solid var(--navy);border-right:3px solid var(--navy)}}
+
+  /* top bar */
+  .top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:3px solid var(--navy);background:var(--pink)}
+  .top img{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--navy)}
+  .top .box{flex:1;font:800 18px/1.1 'Baloo 2',sans-serif;color:var(--navy)}
+  .top .box small{display:block;font:700 10px 'Space Mono',monospace;letter-spacing:.06em}
+  .count{font:700 13px 'Space Mono',monospace;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:20px;padding:4px 10px}
+
+  /* swipe track */
+  .track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .track::-webkit-scrollbar{display:none}
+  .card{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .card-inner{padding:20px 18px 40px;display:flex;flex-direction:column;gap:14px}
+  .card.signature{background:#fde3f3}
+
+  /* cookie photo */
+  .cookie{width:min(78%,320px);aspect-ratio:1;align-self:center;object-fit:contain}
+
+  h1,h2{margin:0;font:800 30px/1.05 'Baloo 2',sans-serif;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .badge{font:700 10px 'Space Mono',monospace;background:var(--yellow);border:2px solid var(--navy);border-radius:20px;padding:2px 9px;letter-spacing:.05em}
+  .desc{margin:0;font-size:17px;line-height:1.55;color:var(--navy)}
+
+  .block{background:#fff;border:3px solid var(--navy);border-radius:18px;padding:16px 16px 18px}
+  .block h3{margin:0 0 10px;font:800 19px 'Baloo 2',sans-serif;color:var(--navy)}
+  .block p{margin:0 0 8px;font-size:15.5px;line-height:1.6}
+  .block p:last-child{margin-bottom:0}
+  .small{font-size:14px !important}
+
+  /* star bullets */
+  .stars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .stars li{position:relative;padding-left:28px;font-size:15.5px;line-height:1.45;color:var(--navy)}
+  .stars li::before{content:"";position:absolute;left:0;top:1px;width:19px;height:19px;background:var(--yellow);
+    clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+  .stars li::after{content:"";position:absolute;left:0;top:1px;width:19px;height:19px;background:var(--navy);z-index:-1;transform:translate(1.5px,1.5px);
+    clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+  .stars{position:relative;z-index:0}
+
+  .howto{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:8px 12px}
+  .howto dt{font:700 11px 'Space Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);padding-top:3px}
+  .howto dd{margin:0;font-size:15px;line-height:1.5}
+  .recommends{background:var(--pink);border:2.5px solid var(--navy);border-radius:14px;padding:12px 14px;transform:rotate(-.8deg)}
+  .rec-label{display:block;font:700 11px 'Space Mono',monospace;letter-spacing:.06em;color:var(--navy);margin-bottom:4px}
+  .recommends p{color:var(--navy)}
+  .notes{background:var(--cream)}
+
+  /* notes card */
+  .hello .card-inner{padding-top:28px}
+  .hello .tag{align-self:flex-start;background:var(--yellow);border:2.5px solid var(--navy);border-radius:30px;padding:6px 16px;font:700 11px 'Space Mono',monospace;color:var(--navy);transform:rotate(-2deg);letter-spacing:.06em}
+  .hello h1{font-size:36px}
+  .hello .letter p{font-size:16.5px}
+  .signoff{font:800 22px 'Baloo 2',sans-serif;color:var(--navy);margin-top:4px}
+  .swipe-cta{align-self:center;margin-top:6px;font:700 12px 'Space Mono',monospace;color:var(--navy);animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateX(8px)}}
+  @media (prefers-reduced-motion:reduce){.swipe-cta{animation:none}}
+
+  /* bottom nav */
+  .bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:3px solid var(--navy);background:#fff}
+  .arrow{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--yellow);display:flex;align-items:center;justify-content:center;font:800 20px 'Baloo 2',sans-serif}
+  .arrow[disabled]{opacity:.25;cursor:default}
+  .dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+  .dot{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;border:2px solid var(--navy);background:#fff}
+  .dot[aria-current="true"]{background:var(--pink);transform:scale(1.25)}
+
+  /* placeholders: easy to spot, delete when filled */
+  .fill{background:var(--yellow);color:var(--navy);font:700 12px/1.6 'Space Mono',monospace;padding:1px 6px;border-radius:4px;border:1.5px dashed var(--navy)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <img src="uploads/SzugaLogo.png" alt="Szuga">
+    <div class="box"><small>COOKIE BOX</small><span id="boxName">Christmas Box</span></div>
+    <span class="count" id="count">1 / 7</span>
+  </header>
+
+  <main class="track" id="track">
+
+    <!-- ================= HELLO / NOTES CARD ================= -->
+    <section class="card hello" id="hello" aria-label="Hello">
+      <div class="card-inner">
+        <span class="tag">A NOTE FROM ALICE</span>
+        <h1>Merry Christmas!</h1>
+        <div class="block letter">
+          <!-- FILL-ME: your Christmas letter. Add or remove <p>...</p> paragraphs freely -->
+          <p><span class="fill">Your opening line here.</span></p>
+          <p>Everything you need to know about your cookie box is in the following cards: flavours, ingredients, storage, how to freeze/reheat, plus a few notes on how I created each recipe.</p>
+          <p><span class="fill">A paragraph about the Christmas collection here.</span></p>
+          <p>I hope you enjoy eating them as much as I enjoyed making them.</p>
+          <p class="signoff">Alice x</p>
+        </div>
+        <span class="swipe-cta">SWIPE TO MEET THE COOKIES →</span>
+      </div>
+    </section>
+
+    <!-- ================= MULLED BLUES ================= -->
+    <section class="card" id="mulled-blues" aria-label="Mulled Blues">
+      <div class="card-inner">
+        <img class="cookie" src="images/cookies/MULLED%20BLUES.png" alt="Photo of Mulled Blues">
+
+        <h2>Mulled Blues</h2>
+        <p class="desc"><!-- FILL-ME --><span class="fill">A chocolate cookie with a mulled blueberry jam swirl, topped with vegan white chocolate, marshmallows, snowflakes and orange-cardamom sugar.</span></p>
+
+        <div class="block">
+          <h3>What's inside</h3>
+          <ul class="stars">
+            <li>Chocolate cookie dough</li>
+            <li>Mulled blueberry jam swirl</li>
+            <li>Vegan white chocolate</li>
+            <li>Mini marshmallows</li>
+            <li>Snowflakes and orange-cardamom sugar</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h3>How to enjoy</h3>
+          <dl class="howto">
+            <dt>Storage</dt>
+            <dd><!-- FILL-ME --><span class="fill">Storage info</span></dd>
+            <dt>Freezing</dt>
+            <dd><!-- FILL-ME --><span class="fill">Freezing info</span></dd>
+            <dt>Reheating</dt>
+            <dd><!-- FILL-ME --><span class="fill">Reheating info</span></dd>
+          </dl>
+          <div class="recommends">
+            <span class="rec-label">ALICE RECOMMENDS…</span>
+            <p><!-- FILL-ME --><span class="fill">Your tip</span></p>
+          </div>
+        </div>
+
+        <div class="block notes">
+          <h3>Alice's notes</h3>
+          <!-- FILL-ME: your story behind this cookie. Add more <p>...</p> paragraphs if you need them -->
+          <p><span class="fill">Your story behind this cookie</span></p>
+        </div>
+
+        <div class="block">
+          <h3>Ingredients</h3>
+          <p class="small"><strong>Wheat</strong> Flour (<strong>Wheat</strong> Flour, Calcium Carbonate, Folic Acid, Iron, Niacin, Thiamin), Sugar, Margarine (Vegetable Oils [Palm, Rapeseed, Palm Kernel], Water, Salt, Emulsifier [Mono- and Diglycerides of Fatty Acids], Flavouring, Vitamin A, Vitamin D, Colour [Carotenes]), Mulled Blueberry Jam (8.6%) (Blueberries, Red Wine [contains <strong>Sulphites</strong>], Ginger, Orange Zest, Cloves, Cinnamon, Star Anise), Bramley Apple Sauce (Bramley Apple, Sugar, Water, Gelling Agent [Pectins], Antioxidant [Ascorbic Acid], Preservative [Potassium Sorbate], Acidity Regulator [Citric Acid]), White Chocolate (Sugar, Cocoa Butter, Shea Oil, Rice Flour, Natural Flavouring, Emulsifier [Sunflower Lecithin]), Vegan Butter (Plant Oils [Sunflower, Rapeseed], Coconut Oil, Water, Sea Salt, Faba Bean Preparation, Emulsifier [Sunflower Lecithin], Natural Flavouring, Colour [Carotenes]), Mini Marshmallows (Tapioca Syrup, Cane Sugar, Water, Tapioca Starch, Gelling Agent [Carrageenan], <strong>Soy</strong> Protein, Natural Vanilla Flavouring), Brown Sugar, Soya Yoghurt (Water, Hulled <strong>Soya</strong> Beans, Sugar, Stabiliser [Pectins], Calcium [Tri-Calcium Citrate], Acidity Regulators [Sodium Citrates, Citric Acid], Sea Salt, Natural Flavouring, Antioxidants [Tocopherol-Rich Extract, Fatty Acid Esters of Ascorbic Acid], Vitamins [B6, B12, D2], Live Cultures [S. thermophilus, L. bulgaricus]), Cocoa Powder (Cocoa Powder, Acidity Regulators [Potassium Carbonates, Potassium Hydroxide]), Vanilla Essence (Water, Propylene Glycol, Colour [Plain Caramel], Flavourings), Raising Agent (Sodium Hydrogen Carbonate), Snowflakes (Sugar, Glucose, Corn Syrup, Corn Starch, Water, Sunflower Oil, Potato Starch, Rice Flour, Glazing Agent [E903]), Orange Sugar (Sugar, Orange Zest, Cardamom), Salt.</p>
+          <p class="small"><strong>Allergens:</strong> wheat, soya, sulphites</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SPICED WINE ================= -->
+    <section class="card" id="spiced-wine" aria-label="Spiced Wine">
+      <div class="card-inner">
+        <img class="cookie" src="images/cookies/SPICED%20WINE.png" alt="Photo of Spiced Wine">
+
+        <h2>Spiced Wine</h2>
+        <p class="desc"><!-- FILL-ME --><span class="fill">A chocolate cookie swirled with mulled wine jam, with dark chocolate, candied peel and a dusting of gold.</span></p>
+
+        <div class="block">
+          <h3>What's inside</h3>
+          <ul class="stars">
+            <li>Chocolate cookie dough</li>
+            <li>Mulled wine jam</li>
+            <li>Dark chocolate</li>
+            <li>Candied peel</li>
+            <li>Gold lustre dust</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h3>How to enjoy</h3>
+          <dl class="howto">
+            <dt>Storage</dt>
+            <dd><!-- FILL-ME --><span class="fill">Storage info</span></dd>
+            <dt>Freezing</dt>
+            <dd><!-- FILL-ME --><span class="fill">Freezing info</span></dd>
+            <dt>Reheating</dt>
+            <dd><!-- FILL-ME --><span class="fill">Reheating info</span></dd>
+          </dl>
+          <div class="recommends">
+            <span class="rec-label">ALICE RECOMMENDS…</span>
+            <p><!-- FILL-ME --><span class="fill">Your tip</span></p>
+          </div>
+        </div>
+
+        <div class="block notes">
+          <h3>Alice's notes</h3>
+          <!-- FILL-ME: your story behind this cookie. Add more <p>...</p> paragraphs if you need them -->
+          <p><span class="fill">Your story behind this cookie</span></p>
+        </div>
+
+        <div class="block">
+          <h3>Ingredients</h3>
+          <p class="small"><strong>Wheat</strong> Flour (<strong>Wheat</strong> Flour, Calcium Carbonate, Folic Acid, Iron, Niacin, Thiamin), Sugar, Mulled Wine Jam (14.5%) (Sugar, Plums, Red Wine [contains <strong>Sulphites</strong>], Apple, Orange Juice, Cherries, Lemon Juice, Sultanas [Sultanas, Sunflower Oil], Vanilla Pods, Cinnamon, Star Anise, Allspice, Cloves), Margarine (Vegetable Oils [Palm, Rapeseed, Palm Kernel], Water, Salt, Emulsifier [Mono- and Diglycerides of Fatty Acids], Flavouring, Vitamin A, Vitamin D, Colour [Carotenes]), Bramley Apple Sauce (Bramley Apple, Sugar, Water, Gelling Agent [Pectins], Antioxidant [Ascorbic Acid], Preservative [Potassium Sorbate], Acidity Regulator [Citric Acid]), Dark Chocolate (Sugar, Cocoa Mass, Cocoa Butter, Emulsifier [<strong>Soya</strong> Lecithin]), Vegan Butter (Plant Oils [Sunflower, Rapeseed], Coconut Oil, Water, Sea Salt, Faba Bean Preparation, Emulsifier [Sunflower Lecithin], Natural Flavouring, Colour [Carotenes]), Mulled Blueberry Jam (Blueberries, Red Wine [contains <strong>Sulphites</strong>], Ginger, Orange Zest, Cloves, Cinnamon, Star Anise), Brown Sugar, Soya Yoghurt (Water, Hulled <strong>Soya</strong> Beans, Sugar, Stabiliser [Pectins], Calcium [Tri-Calcium Citrate], Acidity Regulators [Sodium Citrates, Citric Acid], Sea Salt, Natural Flavouring, Antioxidants [Tocopherol-Rich Extract, Fatty Acid Esters of Ascorbic Acid], Vitamins [B6, B12, D2], Live Cultures [S. thermophilus, L. bulgaricus]), Cocoa Powder (Cocoa Powder, Acidity Regulators [Potassium Carbonates, Potassium Hydroxide]), Vanilla Essence (Water, Propylene Glycol, Colour [Plain Caramel], Flavourings), Raising Agent (Sodium Hydrogen Carbonate), Candied Peel (Orange Peel, Sugar, Glucose-Fructose Syrup, Lemon Peel, Acidity Regulator [Citric Acid]), Salt, Gold Lustre Dust (Colour Carrier [Potassium Aluminium Silicate], Colour [Iron Oxides and Iron Hydroxides], Anti-Caking Agent [Silicon Dioxide]).</p>
+          <p class="small"><strong>Allergens:</strong> wheat, soya, sulphites</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARAMELISED PEAR ================= -->
+    <section class="card" id="caramelised-pear" aria-label="Caramelised Pear">
+      <div class="card-inner">
+        <img class="cookie" src="images/cookies/CARAMELISED%20PEAR.png" alt="Photo of Caramelised Pear">
+
+        <h2>Caramelised Pear</h2>
+        <p class="desc"><!-- FILL-ME --><span class="fill">A soft cookie filled with spiced caramelised pear jam and crunchy Biscoff pieces.</span></p>
+
+        <div class="block">
+          <h3>What's inside</h3>
+          <ul class="stars">
+            <li>Vanilla cookie dough</li>
+            <li>Spiced caramelised pear jam</li>
+            <li>Biscoff biscuits</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h3>How to enjoy</h3>
+          <dl class="howto">
+            <dt>Storage</dt>
+            <dd><!-- FILL-ME --><span class="fill">Storage info</span></dd>
+            <dt>Freezing</dt>
+            <dd><!-- FILL-ME --><span class="fill">Freezing info</span></dd>
+            <dt>Reheating</dt>
+            <dd><!-- FILL-ME --><span class="fill">Reheating info</span></dd>
+          </dl>
+          <div class="recommends">
+            <span class="rec-label">ALICE RECOMMENDS…</span>
+            <p><!-- FILL-ME --><span class="fill">Your tip</span></p>
+          </div>
+        </div>
+
+        <div class="block notes">
+          <h3>Alice's notes</h3>
+          <!-- FILL-ME: your story behind this cookie. Add more <p>...</p> paragraphs if you need them -->
+          <p><span class="fill">Your story behind this cookie</span></p>
+        </div>
+
+        <div class="block">
+          <h3>Ingredients</h3>
+          <p class="small"><strong>Wheat</strong> Flour (<strong>Wheat</strong> Flour, Calcium Carbonate, Folic Acid, Iron, Niacin, Thiamin), Caramelised Pear Jam (23.7%) (Pears, Clarified Refined Pear Juice from Concentrate [Water, Pear Concentrate, Firming Agent: Calcium Chloride, Acidity Regulator: Citric Acid], Dark Brown Sugar, Ginger, Nutmeg, Cardamom), Sugar, Margarine (Vegetable Oils [Palm, Rapeseed, Palm Kernel], Water, Salt, Emulsifier [Mono- and Diglycerides of Fatty Acids], Flavouring, Vitamin A, Vitamin D, Colour [Carotenes]), Biscoff Biscuits (<strong>Wheat</strong> Flour, Sugar, Vegetable Oils [Palm, <strong>Soya</strong>], Candy Sugar Syrup, Raising Agent [Sodium Hydrogen Carbonate], <strong>Soya</strong> Flour, Salt, Cinnamon), Vanilla Essence (Water, Propylene Glycol, Colour [Plain Caramel], Flavourings), Raising Agent (Sodium Hydrogen Carbonate), Salt.</p>
+          <p class="small"><strong>Allergens:</strong> wheat, soya</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CRANBERRY OAT ================= -->
+    <section class="card" id="cranberry-oat" aria-label="Cranberry Oat">
+      <div class="card-inner">
+        <img class="cookie" src="images/cookies/CRAN%20OAT.png" alt="Photo of Cranberry Oat">
+
+        <h2>Cranberry Oat</h2>
+        <p class="desc"><!-- FILL-ME --><span class="fill">A spiced oat and apple cookie with cranberries, sultanas and flaked almonds, finished with a sticky vanilla apple-honey.</span></p>
+
+        <div class="block">
+          <h3>What's inside</h3>
+          <ul class="stars">
+            <li>Spiced oat and apple cookie dough</li>
+            <li>Dried cranberries and sultanas</li>
+            <li>Flaked almonds</li>
+            <li>Vanilla apple-honey</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h3>How to enjoy</h3>
+          <dl class="howto">
+            <dt>Storage</dt>
+            <dd><!-- FILL-ME --><span class="fill">Storage info</span></dd>
+            <dt>Freezing</dt>
+            <dd><!-- FILL-ME --><span class="fill">Freezing info</span></dd>
+            <dt>Reheating</dt>
+            <dd><!-- FILL-ME --><span class="fill">Reheating info</span></dd>
+          </dl>
+          <div class="recommends">
+            <span class="rec-label">ALICE RECOMMENDS…</span>
+            <p><!-- FILL-ME --><span class="fill">Your tip</span></p>
+          </div>
+        </div>
+
+        <div class="block notes">
+          <h3>Alice's notes</h3>
+          <!-- FILL-ME: your story behind this cookie. Add more <p>...</p> paragraphs if you need them -->
+          <p><span class="fill">Your story behind this cookie</span></p>
+        </div>
+
+        <div class="block">
+          <h3>Ingredients</h3>
+          <p class="small">Vanilla Honey (Apple Juice, Sugar, Glucose Syrup, Vanilla Bean Paste [Sugar, Water, Vanilla Extract (Water, Ethanol, Sugar, Vanilla Bean Extractives), Vanilla Bean Seeds, Thickener (Tragacanth)], Acid [Citric Acid]), Vegan Butter (Plant Oils [Sunflower, Rapeseed], Coconut Oil, Water, Sea Salt, Faba Bean Preparation, Emulsifier [Sunflower Lecithin], Natural Flavouring, Colour [Carotenes]), <strong>Wheat</strong> Flour (<strong>Wheat</strong> Flour, Calcium Carbonate, Folic Acid, Iron, Niacin, Thiamin), Dark Brown Sugar, Apple, Jumbo <strong>Oats</strong> (6.6%), <strong>Almonds</strong>, Dried Cranberries (5.7%) (Cranberries, Sugar, High Oleic Sunflower Oil), Rolled <strong>Oats</strong> (5.2%), Sultanas (Sultanas, Sunflower Oil), Baking Powder (Raising Agents [Disodium Diphosphate, Sodium Hydrogen Carbonate], Rice Flour), Ginger, Salt, Cinnamon.</p>
+          <p class="small"><strong>Allergens:</strong> wheat, oats, almonds</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HAZELNUT CRUNCH ================= -->
+    <section class="card" id="hazelnut-crunch" aria-label="Hazelnut Crunch">
+      <div class="card-inner">
+        <img class="cookie" src="images/cookies/HAZELNUT%20CRUNCH.png" alt="Photo of Hazelnut Crunch">
+
+        <h2>Hazelnut Crunch</h2>
+        <p class="desc"><!-- FILL-ME --><span class="fill">A rich cocoa cookie loaded with dark chocolate and crunchy hazelnuts.</span></p>
+
+        <div class="block">
+          <h3>What's inside</h3>
+          <ul class="stars">
+            <li>Cocoa cookie dough</li>
+            <li>Dark chocolate</li>
+            <li>Hazelnuts</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h3>How to enjoy</h3>
+          <dl class="howto">
+            <dt>Storage</dt>
+            <dd><!-- FILL-ME --><span class="fill">Storage info</span></dd>
+            <dt>Freezing</dt>
+            <dd><!-- FILL-ME --><span class="fill">Freezing info</span></dd>
+            <dt>Reheating</dt>
+            <dd><!-- FILL-ME --><span class="fill">Reheating info</span></dd>
+          </dl>
+          <div class="recommends">
+            <span class="rec-label">ALICE RECOMMENDS…</span>
+            <p><!-- FILL-ME --><span class="fill">Your tip</span></p>
+          </div>
+        </div>
+
+        <div class="block notes">
+          <h3>Alice's notes</h3>
+          <!-- FILL-ME: your story behind this cookie. Add more <p>...</p> paragraphs if you need them -->
+          <p><span class="fill">Your story behind this cookie</span></p>
+        </div>
+
+        <div class="block">
+          <h3>Ingredients</h3>
+          <p class="small">Dark Chocolate (Sugar, Cocoa Mass, Cocoa Butter, Emulsifier [<strong>Soya</strong> Lecithin]), Vegan Butter (Plant Oils [Sunflower, Rapeseed], Coconut Oil, Water, Sea Salt, Faba Bean Preparation, Emulsifier [Sunflower Lecithin], Natural Flavouring, Colour [Carotenes]), <strong>Wheat</strong> Flour (<strong>Wheat</strong> Flour, Calcium Carbonate, Folic Acid, Iron, Niacin, Thiamin), <strong>Hazelnuts</strong> (9.8%), Icing Sugar (Sugar, Maize Starch), Cocoa Powder (Cocoa Powder, Acidity Regulators [Potassium Carbonates, Potassium Hydroxide]), Vanilla Essence (Water, Propylene Glycol, Colour [Plain Caramel], Flavourings).</p>
+          <p class="small"><strong>Allergens:</strong> wheat, hazelnuts, soya</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROSECCO SNOWBALLS ================= -->
+    <section class="card" id="prosecco-snowballs" aria-label="Prosecco Snowballs">
+      <div class="card-inner">
+        <img class="cookie" src="images/cookies/PROSECCO%20BALL.png" alt="Photo of Prosecco Snowballs">
+
+        <h2>Prosecco Snowballs</h2>
+        <p class="desc"><!-- FILL-ME --><span class="fill">Melt-in-the-mouth snowball cookies rolled in fizzy prosecco-flavoured sugar. (Contains no actual prosecco!)</span></p>
+
+        <div class="block">
+          <h3>What's inside</h3>
+          <ul class="stars">
+            <li>Buttery snowball cookie dough</li>
+            <li>Fizzy prosecco-flavoured snow sugar</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h3>How to enjoy</h3>
+          <dl class="howto">
+            <dt>Storage</dt>
+            <dd><!-- FILL-ME --><span class="fill">Storage info</span></dd>
+            <dt>Freezing</dt>
+            <dd><!-- FILL-ME --><span class="fill">Freezing info</span></dd>
+            <dt>Reheating</dt>
+            <dd><!-- FILL-ME --><span class="fill">Reheating info</span></dd>
+          </dl>
+          <div class="recommends">
+            <span class="rec-label">ALICE RECOMMENDS…</span>
+            <p><!-- FILL-ME --><span class="fill">Your tip</span></p>
+          </div>
+        </div>
+
+        <div class="block notes">
+          <h3>Alice's notes</h3>
+          <!-- FILL-ME: your story behind this cookie. Add more <p>...</p> paragraphs if you need them -->
+          <p><span class="fill">Your story behind this cookie</span></p>
+        </div>
+
+        <div class="block">
+          <h3>Ingredients</h3>
+          <p class="small"><strong>Wheat</strong> Flour (<strong>Wheat</strong> Flour, Calcium Carbonate, Folic Acid, Iron, Niacin, Thiamin), Margarine (Vegetable Oils [Palm, Rapeseed, Palm Kernel], Water, Salt, Emulsifier [Mono- and Diglycerides of Fatty Acids], Flavouring, Vitamin A, Vitamin D, Colour [Carotenes]), Prosecco Snow (Sugar, Acid [Citric Acid], Raising Agent [Sodium Hydrogen Carbonate], Maize Starch), Icing Sugar (Sugar, Maize Starch), Rice Flour, Vanilla Essence (Water, Propylene Glycol, Colour [Plain Caramel], Flavourings), Flavouring (Monopropylene Glycol [E1520], Water, Ethanol, Natural Flavouring Substances).</p>
+          <p class="small"><strong>Allergens:</strong> wheat</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom" aria-label="Cards">
+    <button class="arrow" id="prev" aria-label="Previous card">←</button>
+    <div class="dots" id="dots"></div>
+    <button class="arrow" id="next" aria-label="Next card">→</button>
+  </nav>
+</div>
+
+<script>
+(function () {
+  var track = document.getElementById('track');
+
+  if (window.SZUGA_ONLY) {
+    Array.prototype.slice.call(track.querySelectorAll('.card')).forEach(function (c) {
+      if (window.SZUGA_ONLY.indexOf(c.id) === -1) c.remove();
+    });
+  }
+  if (window.SZUGA_BOX) {
+    document.getElementById('boxName').textContent = window.SZUGA_BOX;
+    document.title = "What's in your box · " + window.SZUGA_BOX + " · Szuga";
+  }
+
+  var cards = Array.prototype.slice.call(track.querySelectorAll('.card'));
+  var dots = document.getElementById('dots'), count = document.getElementById('count');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  var current = 0;
+
+  cards.forEach(function (c, i) {
+    var d = document.createElement('button');
+    d.className = 'dot';
+    d.setAttribute('aria-label', 'Go to ' + c.getAttribute('aria-label'));
+    d.addEventListener('click', function () { go(i); });
+    dots.appendChild(d);
+  });
+
+  function go(i) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    current = i;
+    track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+  }
+  function update() {
+    var i = Math.round(track.scrollLeft / track.clientWidth);
+    current = i;
+    Array.prototype.forEach.call(dots.children, function (d, j) { d.setAttribute('aria-current', j === i); });
+    count.textContent = (i + 1) + ' / ' + cards.length;
+    prev.disabled = i === 0;
+    next.disabled = i === cards.length - 1;
+  }
+  prev.addEventListener('click', function () { go(current - 1); });
+  next.addEventListener('click', function () { go(current + 1); });
+  track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', function () { track.scrollLeft = current * track.clientWidth; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') go(current + 1);
+    if (e.key === 'ArrowLeft') go(current - 1);
+  });
+  update();
+})();
+</script>
+</body>
+</html>
